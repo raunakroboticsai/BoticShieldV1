@@ -2,33 +2,75 @@
 # Syntax Colouring Map For BoticShieldV1
 #######################################
 
-#######################################
 # Datatypes (KEYWORD1)
-#######################################
-
 BoticShieldV1	KEYWORD1
+BoticMotor	KEYWORD1
 
-#######################################
 # Methods and Functions (KEYWORD2)
-#######################################
-
-begin		KEYWORD2
+begin	KEYWORD2
+getMotor	KEYWORD2
+runAll	KEYWORD2
+drive	KEYWORD2
 setSpeed	KEYWORD2
 getSpeed	KEYWORD2
-forward		KEYWORD2
+setMotorSpeed	KEYWORD2
+getMotorSpeed	KEYWORD2
+setSideSpeed	KEYWORD2
+setMotorTrim	KEYWORD2
+tankDrive	KEYWORD2
+arcadeDrive	KEYWORD2
+forward	KEYWORD2
 backward	KEYWORD2
-left		KEYWORD2
-right		KEYWORD2
-stop		KEYWORD2
-moveFor		KEYWORD2
-sendRaw		KEYWORD2
+left	KEYWORD2
+right	KEYWORD2
+sharpLeft	KEYWORD2
+sharpRight	KEYWORD2
+stop	KEYWORD2
+brake	KEYWORD2
+leftForward	KEYWORD2
+rightForward	KEYWORD2
+move	KEYWORD2
+moveFor	KEYWORD2
+startMove	KEYWORD2
+update	KEYWORD2
+isMoving	KEYWORD2
+setMotorInverted	KEYWORD2
+configureMotor	KEYWORD2
+sendRaw	KEYWORD2
+getRaw	KEYWORD2
+refresh	KEYWORD2
+run	KEYWORD2
+setVelocity	KEYWORD2
+setTrim	KEYWORD2
+getTrim	KEYWORD2
+getCommand	KEYWORD2
+setInverted	KEYWORD2
+isInverted	KEYWORD2
+getNumber	KEYWORD2
+getEnablePin	KEYWORD2
 
-#######################################
 # Constants (LITERAL1)
-#######################################
-
+FORWARD	LITERAL1
+BACKWARD	LITERAL1
+BRAKE	LITERAL1
+RELEASE	LITERAL1
+BOTIC_CMD_FORWARD	LITERAL1
+BOTIC_CMD_BACKWARD	LITERAL1
+BOTIC_CMD_BRAKE	LITERAL1
+BOTIC_CMD_RELEASE	LITERAL1
+BOTIC_NUM_MOTORS	LITERAL1
+BOTIC_FRONT_LEFT	LITERAL1
+BOTIC_FRONT_RIGHT	LITERAL1
+BOTIC_REAR_LEFT	LITERAL1
+BOTIC_REAR_RIGHT	LITERAL1
 BOTIC_FORWARD	LITERAL1
 BOTIC_BACKWARD	LITERAL1
 BOTIC_LEFT	LITERAL1
 BOTIC_RIGHT	LITERAL1
 BOTIC_STOP	LITERAL1
+BOTIC_SHARP_LEFT	LITERAL1
+BOTIC_SHARP_RIGHT	LITERAL1
+BOTIC_BRAKE	LITERAL1
+BOTIC_LEFT_FORWARD	LITERAL1
+BOTIC_RIGHT_FORWARD	LITERAL1
+BOTICSHIELDV1_VERSION	LITERAL1
