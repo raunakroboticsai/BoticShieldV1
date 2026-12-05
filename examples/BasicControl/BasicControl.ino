@@ -2,7 +2,7 @@
  * BasicControl.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Simple move sequence for Botic Shield V1
- * Library: BoticShieldV1 v1.0.0
+ * Library: BoticShieldV1 v2.0.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Wiring  (default – no changes needed if using Botic Shield V1):
@@ -47,6 +47,14 @@ void loop() {
   Serial.println(F("↻ Right 1 s"));
   robot.right();
   delay(1000);
+
+  Serial.println(F("⟲ Sharp left (tank turn) 0.8 s"));
+  robot.sharpLeft();
+  delay(800);
+
+  Serial.println(F("⟳ Sharp right (tank turn) 0.8 s"));
+  robot.sharpRight();
+  delay(800);
 
   Serial.println(F("■ Stop 2 s\n"));
   robot.stop();

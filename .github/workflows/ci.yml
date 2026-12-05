@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Arduino Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/arduino-lint-action@v2
+        with:
+          library-manager: submit
+          compliance: specification
+
+  unit-tests:
+    name: Unit tests (host)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        run: |
+          g++ -Wall -Wextra -Werror \
+            -Iextras/tests/mock -Isrc \
+            extras/tests/test_BoticShieldV1.cpp src/BoticShieldV1.cpp \
+            -o test_runner
+          ./test_runner
+
+  compile:
+    name: Compile examples (${{ matrix.board.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        board:
+          - { name: "Uno",        fqbn: "arduino:avr:uno" }
+          - { name: "Nano",       fqbn: "arduino:avr:nano" }
+          - { name: "Mega 2560",  fqbn: "arduino:avr:mega" }
+          - { name: "Leonardo",   fqbn: "arduino:avr:leonardo" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.board.fqbn }}
+          libraries: |
+            - source-path: ./
+            - name: Servo
+          sketch-paths: |
+            - examples
+          enable-warnings-report: true

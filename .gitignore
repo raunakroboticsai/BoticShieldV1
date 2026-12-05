@@ -1,0 +1,25 @@
+# Arduino build artifacts
+build/
+*.elf
+*.hex
+*.map
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Linux
+*~
+
+# IDE folders
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+test_runner
