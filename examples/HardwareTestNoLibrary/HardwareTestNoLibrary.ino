@@ -20,7 +20,7 @@ const uint8_t CLOCK_PIN = 13;
 const uint8_t LATCH_PIN = 10;
 const uint8_t EN_PINS[4] = { 3, 5, 6, 9 };   // M1, M2, M3, M4
 
-const uint8_t SPEED = 200;
+const uint8_t TEST_SPEED = 200;
 
 void sendData(uint8_t data) {
   digitalWrite(LATCH_PIN, LOW);
@@ -39,7 +39,7 @@ void test(const __FlashStringHelper *name, uint8_t pattern, uint16_t ms) {
   Serial.println(F(")"));
 
   sendData(pattern);
-  enableAll(SPEED);
+  enableAll(TEST_SPEED);
   delay(ms);
 
   enableAll(0);          // enables OFF = free coast
