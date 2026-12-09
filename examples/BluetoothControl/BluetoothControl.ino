@@ -2,7 +2,7 @@
  * BluetoothControl.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Control the robot via Serial / Bluetooth (HC-05 / HC-06)
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Works with Serial Monitor and with the common "Arduino Bluetooth

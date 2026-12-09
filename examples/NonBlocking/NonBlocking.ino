@@ -3,7 +3,7 @@
  * ─────────────────────────────────────────────────────────────────────
  * Example: Timed moves without delay() – the Arduino stays free to
  *          read sensors, Bluetooth, buttons... while the robot moves.
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * startMove(direction, ms) starts a move that stops by itself.

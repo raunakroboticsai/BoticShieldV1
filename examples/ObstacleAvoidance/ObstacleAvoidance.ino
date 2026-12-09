@@ -2,7 +2,7 @@
  * ObstacleAvoidance.ino
  * ─────────────────────────────────────────────────────────────────────
  * Project: Obstacle-avoiding robot with an ultrasonic sensor on a servo
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Wiring on the Botic Shield V1:
@@ -19,7 +19,7 @@
  *   The Servo library uses Timer1, and Timer1 also makes the PWM on D9
  *   (motor M4's speed pin). So the servo is attached ONLY while scanning
  *   (motors are stopped then) and detached again afterwards; then
- *   restoreTimer1() + robot.refresh() give M4 its speed control back.
+ *   restoreTimer1() gives M4 its speed control back.
  * ─────────────────────────────────────────────────────────────────────
  */
 
@@ -70,11 +70,9 @@ long getDistance() {
 // ── Servo helpers ─────────────────────────────────────────────────
 void restoreTimer1() {
 #if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__)
-  // Put Timer1 back the way Arduino sets it up, so analogWrite(9) works.
   TIMSK1 &= ~_BV(OCIE1A);            // stop the Servo interrupt
-  TCCR1A = _BV(WGM10);               // 8-bit phase-correct PWM
-  TCCR1B = _BV(CS11) | _BV(CS10);    // prescaler 64 (~490 Hz)
 #endif
+  robot.matchPwmFrequency();         // Timer1 back to motor PWM, re-write pins
 }
 
 long lookAt(uint8_t angle, uint16_t settleMs) {
@@ -86,8 +84,7 @@ long lookAt(uint8_t angle, uint16_t settleMs) {
 
 void servoOff() {
   scanner.detach();
-  restoreTimer1();
-  robot.refresh();                   // re-write motor speed pins
+  restoreTimer1();                   // M4 (D9) speed control works again
 }
 
 // ── Moves ─────────────────────────────────────────────────────────

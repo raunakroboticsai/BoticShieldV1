@@ -2,7 +2,7 @@
  * @file    BoticShieldV1.h
  * @brief   Motor control library for the Botic Shield V1 (2x L293D + 74HC595)
  * @author  Raunak Choudhary
- * @version 2.0.0
+ * @version 2.1.0
  *
  * Two ways to use it:
  *
@@ -50,7 +50,7 @@
 
 #include <Arduino.h>
 
-#define BOTICSHIELDV1_VERSION "2.0.0"
+#define BOTICSHIELDV1_VERSION "2.1.0"
 
 // ── Motor commands (same values as the Adafruit motor libraries) ──
 #define BOTIC_CMD_FORWARD   1
@@ -268,6 +268,15 @@ class BoticShieldV1 {
      *        (e.g. after Servo.detach(), see the ObstacleAvoidance example).
      */
     void refresh();
+
+    /**
+     * @brief UNO / Nano only: run all 4 enable pins at the same PWM
+     *        frequency (~980 Hz). By default D5/D6 run at ~980 Hz and
+     *        D3/D9 at ~490 Hz, which makes motors at the same speed value
+     *        turn at slightly different speeds. Called by begin().
+     *        Call it again after Servo.detach() / noTone().
+     */
+    void matchPwmFrequency();
 
   private:
     friend class BoticMotor;

@@ -2,7 +2,7 @@
  * MotorTest.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Test every motor one by one  (RUN THIS FIRST!)
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Lift the robot so the wheels are off the ground, open Serial Monitor
