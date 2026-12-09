@@ -5,7 +5,7 @@
 **Arduino library for the Botic Shield V1 — control all 4 DC motors with independent direction and speed.**
 
 [![CI](https://github.com/raunakroboticsai/BoticShieldV1/actions/workflows/ci.yml/badge.svg)](https://github.com/raunakroboticsai/BoticShieldV1/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.0.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Boards](https://img.shields.io/badge/boards-UNO%20%7C%20Nano%20%7C%20Mega%20%7C%20Leonardo-orange)](#board-compatibility)
 
@@ -294,7 +294,8 @@ void loop() {
 | `configureMotor(n, fwdBit, backBit, enablePin)` | Custom wiring for one motor |
 | `sendRaw(byte)` | Write a byte to the 74HC595; enables follow it (one bit = run, both = brake, none = coast) |
 | `getRaw()` | Byte currently on the 74HC595 |
-| `refresh()` | Re-write the shift register and all 4 enables (e.g. after `Servo.detach()`) |
+| `refresh()` | Re-write the shift register and all 4 enables |
+| `matchPwmFrequency()` | UNO/Nano: same ~980 Hz PWM on D3/D5/D6/D9 (called by `begin()`) |
 
 ### Constants
 
@@ -309,6 +310,7 @@ void loop() {
 | Example | What it shows |
 |---|---|
 | **MotorTest** | Spins each motor alone — run this first |
+| **MotorCommandTest** | Type commands in the Serial Monitor (`2f`, `3b`, `af`, `2t95`…) to test, trim and debug each motor |
 | **BasicControl** | forward, backward, soft and sharp turns |
 | **IndividualMotors** | Adafruit-style per-motor control, 4 different speeds, brake vs coast |
 | **SmoothDriving** | `tankDrive`, `arcadeDrive`, soft start / stop, trim |
@@ -317,6 +319,7 @@ void loop() {
 | **SpeedTest** | Ramp 0 → 255 → 0 to find your motors' minimum speed |
 | **ObstacleAvoidance** | Ultrasonic sensor on a servo, picks the clearer side |
 | **HardwareTestNoLibrary** | Raw PCB test without the library |
+| **BitScan** | Turns on each 74HC595 output (Q0–Q7) alone to find a broken line — no library needed |
 
 **BluetoothControl commands:** `F` `B` forward/back · `L` `R` spin in place · `G` `I` forward-left/right curves · `H` `J` backward-left/right · `S` stop · `X` brake · `0`–`9`, `q` speed 0–100 % · `+` `-` speed ±20.
 
@@ -331,14 +334,12 @@ The **ObstacleAvoidance** example shows the fix: attach the servo only while the
 ```cpp
 scanner.detach();
 TIMSK1 &= ~_BV(OCIE1A);           // stop the Servo interrupt
-TCCR1A = _BV(WGM10);              // Arduino default PWM mode
-TCCR1B = _BV(CS11) | _BV(CS10);
-robot.refresh();                  // M4 speed works again
+robot.matchPwmFrequency();        // M4 speed works again
 ```
 
 Also note: `tone()` uses Timer2, which drives **D3 = M1**. On the **Mega** these conflicts don't exist (Servo uses Timer5 first).
 
-D5/D6 (M2/M3) run at ~980 Hz PWM and D3/D9 (M1/M4) at ~490 Hz. If that makes motors behave slightly differently at the same speed, use `setMotorTrim()`.
+**Same PWM on all 4 motors (v2.1.0+):** on UNO/Nano, D5/D6 normally run at ~980 Hz and D3/D9 at ~490 Hz, so the same speed value gave different wheel speeds. `begin()` now calls `matchPwmFrequency()`, which puts all four at ~980 Hz. (It leaves a timer alone while Servo or `tone()` is using it — call it again after `Servo.detach()`.)
 
 ---
 
@@ -368,7 +369,8 @@ D5/D6 (M2/M3) run at ~980 Hz PWM and D3/D9 (M1/M4) at ~490 Hz. If that makes mot
 | Nothing moves | Did you call `robot.begin()`? Is S1 switched on and VIN/battery connected? Is the speed high enough (TT motors often need ≥ 80–100)? |
 | One motor never moves | Run **MotorTest**. Check that motor's speed pin (D3/D5/D6/D9) and its L293D solder joints. |
 | A wheel spins backwards | Swap its wires or `robot.setMotorInverted(n, true)`. |
-| Robot drifts to one side | Trim the faster side, e.g. `robot.setMotorTrim(2, 95); robot.setMotorTrim(4, 95);` (see **SmoothDriving**). |
+| Wheels turn at different speeds | Motors are never identical. Open **MotorCommandTest**, type `af`, lower the trim of faster wheels (`3t92`), then type `c` and paste the printed lines into `setup()`. Exactly equal speed under load needs wheel encoders. |
+| A motor runs one way but not the other | The library is fine if the other direction works. Run **BitScan** to see which output fails, then use a multimeter: e.g. M3 backward = `r16` → 74HC595 Q4 (pin 4) and L293D U4 pin 2 should be ~5 V. A 0 V reading means a bad solder joint / trace on that line. |
 | `left()` / `right()` hardly turn | On a 4-wheel skid-steer robot soft turns are weak; use `sharpLeft()` / `sharpRight()` or `tankDrive()`. |
 | Motors jerk when the board resets / uploads | The enable pins float until `begin()` runs. A 10 kΩ pull-down from each enable pin to GND fixes it in hardware. |
 | M4 speed is wrong when using a servo | See [Using a servo with the motors](#using-a-servo-with-the-motors). |
@@ -409,7 +411,7 @@ Full list: [CHANGELOG.md](CHANGELOG.md).
 ```
 BoticShieldV1/
 ├── src/                          Library source (BoticShieldV1.h / .cpp)
-├── examples/                     9 example sketches
+├── examples/                     11 example sketches
 ├── extras/
 │   ├── images/                   Shield photos, schematic PNG
 │   ├── schematic/                Schematic PDF (Rev 1.2)

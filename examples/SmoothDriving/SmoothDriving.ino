@@ -2,7 +2,7 @@
  * SmoothDriving.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Smooth curves, soft start and drive-straight calibration
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * tankDrive(left, right)      each side -255 … 255

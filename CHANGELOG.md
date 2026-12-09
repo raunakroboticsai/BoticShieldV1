@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.0] — 2026-12-09
+
+### Added
+- `matchPwmFrequency()` — on UNO/Nano all four enable pins now run at the same ~980 Hz
+  PWM (D3/D9 were ~490 Hz, D5/D6 ~980 Hz), so the same speed value gives a much closer
+  wheel speed. Called automatically by `begin()`; skips a timer while Servo/`tone()` uses it.
+- Example **MotorCommandTest**: Serial Monitor commands to run, time, trim, invert and
+  raw-test each motor, and print the resulting settings as code.
+- Example **BitScan**: turns on one 74HC595 output at a time with all enables on, to find
+  a broken output / trace / L293D channel (no library needed).
+
+### Changed
+- ObstacleAvoidance uses `matchPwmFrequency()` after `Servo.detach()`.
+
+---
+
 ## [2.0.0] — 2026-12-05
 
 Rebuilt against the shield schematic (Arduino Shield Arm 1, Rev 1.2).

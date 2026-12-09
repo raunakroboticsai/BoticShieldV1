@@ -2,7 +2,7 @@
  * SpeedTest.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Ramp speed 0→255→0 while moving forward
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Useful for: finding minimum start speed, tuning PWM range

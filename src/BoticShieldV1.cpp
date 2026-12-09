@@ -2,7 +2,7 @@
  * @file    BoticShieldV1.cpp
  * @brief   Implementation – Botic Shield V1 motor library
  * @author  Raunak Choudhary
- * @version 2.0.0
+ * @version 2.1.0
  */
 
 #include "BoticShieldV1.h"
@@ -100,7 +100,10 @@ void BoticShieldV1::begin(uint8_t speed) {
   _begun = true;
   _timerActive = false;
 
-  // 3. Speed for every motor, all released.
+  // 3. Same PWM frequency on every enable pin (UNO / Nano).
+  matchPwmFrequency();
+
+  // 4. Speed for every motor, all released.
   _speed = speed;
   for (uint8_t i = 0; i < BOTIC_NUM_MOTORS; i++) _motors[i]._speed = speed;
   _setAll(RELEASE, RELEASE, RELEASE, RELEASE);
@@ -320,4 +323,24 @@ void BoticShieldV1::sendRaw(uint8_t data) {
 void BoticShieldV1::refresh() {
   for (uint8_t i = 0; i < BOTIC_NUM_MOTORS; i++) _motors[i]._appliedPwm = -1;
   _commit();
+}
+
+void BoticShieldV1::matchPwmFrequency() {
+#if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega328PB__) || defined(__AVR_ATmega168__)
+  // Timer0 (D5, D6) runs Fast PWM, prescaler 64 → ~976 Hz (Arduino default,
+  // must not change: millis() uses it). Put Timer2 (D3) and Timer1 (D9)
+  // in the same mode so all four motors get identical PWM.
+  // A timer whose compare interrupt is on belongs to tone() / Servo
+  // right now – leave it alone.
+  if (!(TIMSK2 & _BV(OCIE2A))) {
+    TCCR2A = (TCCR2A & 0xF0) | _BV(WGM21) | _BV(WGM20);      // Fast PWM
+    TCCR2B = (TCCR2B & ~(_BV(WGM22) | 0x07)) | _BV(CS22);    // /64
+  }
+  if (!(TIMSK1 & _BV(OCIE1A))) {
+    TCCR1A = (TCCR1A & 0xF0) | _BV(WGM10);                   // 8-bit
+    TCCR1B = (TCCR1B & ~(_BV(WGM13) | 0x07)) | _BV(WGM12)    // Fast PWM
+             | _BV(CS11) | _BV(CS10);                        // /64
+  }
+#endif
+  if (_begun) refresh();
 }

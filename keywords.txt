@@ -39,6 +39,7 @@ configureMotor	KEYWORD2
 sendRaw	KEYWORD2
 getRaw	KEYWORD2
 refresh	KEYWORD2
+matchPwmFrequency	KEYWORD2
 run	KEYWORD2
 setVelocity	KEYWORD2
 setTrim	KEYWORD2

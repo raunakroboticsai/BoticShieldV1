@@ -2,7 +2,7 @@
  * BasicControl.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Simple move sequence for Botic Shield V1
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Wiring  (default – no changes needed if using Botic Shield V1):

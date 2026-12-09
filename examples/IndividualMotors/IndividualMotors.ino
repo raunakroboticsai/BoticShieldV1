@@ -2,7 +2,7 @@
  * IndividualMotors.ino
  * ─────────────────────────────────────────────────────────────────────
  * Example: Control each motor separately – Adafruit Motor Shield style
- * Library: BoticShieldV1 v2.0.0
+ * Library: BoticShieldV1 v2.1.0
  * Author : Raunak Choudhary
  * ─────────────────────────────────────────────────────────────────────
  * Every motor has its own direction AND its own speed:
